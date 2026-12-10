@@ -312,6 +312,51 @@
       width: 100%;
       box-sizing: border-box;
     }
+
+    .stats-section {
+      max-width: 1200px;
+      margin: 0 auto 60px auto;
+      padding: 0 30px;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+    .stat-card {
+      background: #ffffff;
+      border: 3px solid #4a3470;
+      border-radius: 0px;
+      box-shadow: 6px 6px 0px #4a3470;
+      padding: 26px 20px;
+      text-align: center;
+      transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+    .stat-card:hover {
+      transform: translate(-4px, -4px);
+      box-shadow: 10px 10px 0px #f38181;
+    }
+    .stat-value {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 42px;
+      font-weight: 700;
+      line-height: 1;
+      color: #4a3470;
+      margin: 0 0 8px 0;
+      transition: color 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+    .stat-card:hover .stat-value {
+      color: #f38181;
+    }
+    .stat-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #4c6082;
+      margin: 0;
+    }
     .events-sub {
       font-family: "Rubik", sans-serif;
       font-size: 14px;
@@ -663,6 +708,24 @@
               .event-title {
                 font-size: 15px;
               }
+              .stats-section {
+                padding: 0 24px;
+                margin-bottom: 40px;
+              }
+              .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 14px;
+              }
+              .stat-card {
+                padding: 20px 12px;
+              }
+              .stat-value {
+                font-size: 32px;
+              }
+              .stat-label {
+                font-size: 10px;
+                letter-spacing: 0.6px;
+              }
               .workshop-btn {
                 font-size: 17px;
                 padding: 13px 28px;
@@ -762,6 +825,27 @@
     <div class="card box1">
       <h3 class="card-title">Dev Community</h3>
       <p class="card-desc">Collaborate and network with thousands of teen builders worldwide</p>
+    </div>
+  </div>
+
+  <div class="stats-section">
+    <div class="stats-grid">
+      <div class="stat-card">
+        <p class="stat-value">25</p>
+        <p class="stat-label">Members</p>
+      </div>
+      <div class="stat-card">
+        <p class="stat-value">11</p>
+        <p class="stat-label">Approved Ships</p>
+      </div>
+      <div class="stat-card">
+        <p class="stat-value">2</p>
+        <p class="stat-label">Workshops Run</p>
+      </div>
+      <div class="stat-card">
+        <p class="stat-value">104.8</p>
+        <p class="stat-label">Building Hours</p>
+      </div>
     </div>
   </div>
 

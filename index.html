@@ -134,6 +134,7 @@
       max-width: 1200px;
       margin: 0 auto 60px auto;
       padding: 0 30px;
+      align-items: start;
     }
     .card {
       background: rgba(255, 255, 255, 0.65);
@@ -300,6 +301,171 @@
     }
     .card.box1:hover .card-title {
       color: #f38181;
+    }
+
+    .events-card {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+    .events-sub {
+      font-family: "Rubik", sans-serif;
+      font-size: 14px;
+      line-height: 1.4;
+      color: #4c6082;
+      margin: -4px 0 14px 0;
+    }
+    .events-sub strong {
+      color: #4a3470;
+      font-weight: 600;
+    }
+    .events-viewport {
+      position: relative;
+      height: 280px;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 20px, #000 calc(100% - 20px), transparent 100%);
+      mask-image: linear-gradient(to bottom, transparent 0, #000 20px, #000 calc(100% - 20px), transparent 100%);
+    }
+    .events-viewport::-webkit-scrollbar {
+      display: none;
+    }
+    .events-track {
+      position: relative;
+      padding: 12px 0 12px 60px;
+    }
+    .events-track::before {
+      content: "";
+      position: absolute;
+      left: 30px;
+      top: 20px;
+      bottom: 20px;
+      width: 3px;
+      transform: translateX(-50%);
+      border-radius: 3px;
+      background: linear-gradient(180deg, #4a3470 0%, #4a3470 55%, #f38181 100%);
+    }
+    .event {
+      position: relative;
+      padding-bottom: 22px;
+    }
+    .event:last-child {
+      padding-bottom: 2px;
+    }
+    .event::before {
+      content: "";
+      position: absolute;
+      left: -36px;
+      top: 4px;
+      width: 12px;
+      height: 12px;
+      box-sizing: border-box;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 3px solid #4a3470;
+      transition: background 0.3s ease, border-color 0.3s ease;
+    }
+    .event.is-past::before {
+      background: #4a3470;
+    }
+    .event.is-next::before {
+      border-color: #f38181;
+    }
+    .event.is-current::before {
+      background: #f38181;
+      border-color: #f38181;
+      animation: eventPulse 2.2s ease-out infinite;
+    }
+    @keyframes eventPulse {
+      0% { box-shadow: 0 0 0 0 rgba(243, 129, 129, 0.55); }
+      70% { box-shadow: 0 0 0 11px rgba(243, 129, 129, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(243, 129, 129, 0); }
+    }
+    .event-meta {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 5px;
+    }
+    .event-date {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      color: #8a7ba8;
+      white-space: nowrap;
+    }
+    .event-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(74, 52, 112, 0.1);
+      color: #4a3470;
+    }
+    .event-badge.is-today {
+      background: #f38181;
+      color: #ffffff;
+    }
+    .event-badge.is-next {
+      background: rgba(243, 129, 129, 0.18);
+      color: #c25555;
+    }
+    .event-title {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.3;
+      color: #4a3470;
+      margin: 0 0 4px 0;
+    }
+    .event-desc {
+      font-family: "Rubik", sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      color: #4c6082;
+      margin: 0;
+    }
+    .event.is-past .event-title {
+      color: #6b5b8a;
+    }
+    .event.is-past .event-desc {
+      color: #7b8aa3;
+    }
+    .event.is-meeting {
+      padding-bottom: 13px;
+    }
+    .event.is-meeting::before {
+      left: -34.5px;
+      top: 5px;
+      width: 9px;
+      height: 9px;
+      border-width: 2px;
+    }
+    .event.is-meeting .event-title {
+      font-size: 14px;
+      font-weight: 500;
+      color: #6b5b8a;
+      margin-bottom: 0;
+    }
+    .event.is-meeting .event-date {
+      font-size: 10px;
+      color: #9a8cb5;
+    }
+    .events-foot {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      color: #8a7ba8;
+      margin: 12px 0 0 0;
     }
 
     .social-bar {
@@ -495,6 +661,12 @@
               .card-desc {
                 font-size: 15px;
               }
+              .events-viewport {
+                height: 260px;
+              }
+              .event-title {
+                font-size: 15px;
+              }
               .workshop-btn {
                 font-size: 17px;
                 padding: 13px 28px;
@@ -602,9 +774,13 @@
       <h3 class="card-title">Club Logistics</h3>
       <p class="card-desc">Meetings happen every Wednesday lunch in room 211</p>
     </div>
-    <div class="card box1">
+    <div class="card box1 events-card" id="events">
       <h3 class="card-title">Upcoming Events</h3>
-      <p class="card-desc">Interest meeting Sep 9th at lunch in room 211</p>
+      <p class="events-sub">Meetings every Wednesday at lunch in room 211. <strong id="events-next-label">Loading schedule…</strong></p>
+      <div class="events-viewport" id="events-viewport" tabindex="0" aria-label="Club event timeline">
+        <div class="events-track" id="events-track"></div>
+      </div>
+      <p class="events-foot" id="events-foot"></p>
     </div>
   </div>
 
@@ -681,6 +857,306 @@
                   <a class="cta-btn" href="prospectus.pdf">Sponsor Us -></a>
                 </div>
               </div>
+
+              <script>
+    /* ============================================================
+       CLUB EVENTS
+       Add an event by appending an object to this array.
+         date    : "YYYY-MM-DD"  (first day of the event)
+         end     : "YYYY-MM-DD"  (optional, for multi-week workshops)
+         title   : event name
+         desc    : one-line description
+       Weekly Wednesday meetings are generated automatically from
+       MEETINGS below, so only add special events here.
+       The timeline sorts itself, marks past / today / next
+       automatically, and scrolls from the first event of the
+       school year down to the most recent one.
+       ============================================================ */
+    var CLUB_EVENTS = [
+      {
+        date: "2026-09-09",
+        title: "Interest Meeting",
+        desc: "First meeting of the year. What Hack Club is, what we build, and how to join."
+      },
+      {
+        date: "2026-09-16",
+        end: "2026-09-23",
+        title: "BakeBuild Workshop",
+        desc: "Design and manufacture a cookie cutter, then use it on cookies."
+      },
+      {
+        date: "2026-12-02",
+        end: "2026-12-16",
+        title: "PCB Business Card Workshop",
+        desc: "Design a business card PCB in EasyEDA that can transmit NFC, then get it fabricated."
+      }
+    ];
+
+    /* Weekly meetings: every Wednesday at lunch in room 211.
+       Meetings are generated from the first meeting through today only.
+       skipped lists weeks with no meeting (any date inside that week). */
+    var MEETINGS = {
+      weekday: 3,
+      start: "2026-09-09",
+      skipped: ["2026-10-12"]
+    };
+
+    (function () {
+      var track = document.getElementById('events-track');
+      var viewport = document.getElementById('events-viewport');
+      var nextLabel = document.getElementById('events-next-label');
+      var foot = document.getElementById('events-foot');
+      if (!track || !viewport) return;
+
+      var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+      var DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+
+      function parseDate(value) {
+        var parts = String(value).split('-');
+        return new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+      }
+
+      function startOfDay(d) {
+        return new Date(d.getFullYear(), d.getMonth(), d.getDate());
+      }
+
+      function formatDate(d) {
+        return MONTHS[d.getMonth()] + ' ' + d.getDate();
+      }
+
+      function formatRange(start, end) {
+        if (!end || start.getTime() === end.getTime()) return formatDate(start);
+        if (start.getMonth() === end.getMonth()) {
+          return formatDate(start) + ' – ' + end.getDate();
+        }
+        return formatDate(start) + ' – ' + formatDate(end);
+      }
+
+      var today = startOfDay(new Date());
+
+      function buildEvents() {
+        var list = CLUB_EVENTS.map(function (item) {
+          var start = parseDate(item.date);
+          var end = item.end ? parseDate(item.end) : start;
+          return {
+            start: start,
+            end: end,
+            title: item.title,
+            desc: item.desc || '',
+            kind: 'event'
+          };
+        });
+
+        // Expand the weekly meeting schedule up to today, skipping weeks with no meeting.
+        if (MEETINGS && MEETINGS.start) {
+          var cursor = parseDate(MEETINGS.start);
+          var lastDay = today;
+          var offset = (MEETINGS.weekday - cursor.getDay() + 7) % 7;
+          cursor.setDate(cursor.getDate() + offset);
+
+          var skippedWeeks = (MEETINGS.skipped || []).map(function (value) {
+            var d = parseDate(value);
+            // Normalize to the meeting day inside that Monday-based week.
+            var sinceMonday = (d.getDay() + 6) % 7;
+            var monday = new Date(d.getFullYear(), d.getMonth(), d.getDate() - sinceMonday);
+            monday.setDate(monday.getDate() + (MEETINGS.weekday - 1 + 7) % 7);
+            return monday.getTime();
+          });
+
+          while (cursor <= lastDay) {
+            var isSkipped = skippedWeeks.indexOf(cursor.getTime()) !== -1;
+            var coveredByEvent = list.some(function (ev) {
+              return ev.kind === 'event' && cursor >= ev.start && cursor <= ev.end;
+            });
+
+            if (!isSkipped && !coveredByEvent) {
+              list.push({
+                start: new Date(cursor.getTime()),
+                end: new Date(cursor.getTime()),
+                title: 'Club Meeting',
+                desc: '',
+                kind: 'meeting'
+              });
+            }
+            cursor.setDate(cursor.getDate() + 7);
+          }
+        }
+
+        return list.sort(function (a, b) { return a.start - b.start; });
+      }
+
+      var events = buildEvents();
+
+      if (!events.length) {
+        nextLabel.textContent = 'No events scheduled yet.';
+        return;
+      }
+
+      // Classify each event against today's date.
+      var lastHappened = -1;
+      var nextIndex = -1;
+      var currentIndex = -1;
+      events.forEach(function (ev, i) {
+        if (ev.end < today) {
+          ev.state = 'past';
+          lastHappened = i;
+        } else if (ev.start > today) {
+          ev.state = 'upcoming';
+          if (nextIndex === -1) nextIndex = i;
+        } else {
+          ev.state = 'current';
+          lastHappened = i;
+          if (currentIndex === -1) currentIndex = i;
+        }
+      });
+
+      // Render the timeline.
+      var fragment = document.createDocumentFragment();
+      events.forEach(function (ev, i) {
+        var row = document.createElement('div');
+        row.className = 'event is-' + ev.state;
+        if (ev.kind === 'meeting') row.className += ' is-meeting';
+        if (i === nextIndex) row.className += ' is-next';
+
+        var meta = document.createElement('div');
+        meta.className = 'event-meta';
+
+        var dateEl = document.createElement('span');
+        dateEl.className = 'event-date';
+        dateEl.textContent = formatRange(ev.start, ev.end);
+        meta.appendChild(dateEl);
+
+        if (ev.state === 'current') {
+          var todayBadge = document.createElement('span');
+          todayBadge.className = 'event-badge is-today';
+          todayBadge.textContent = 'Today';
+          meta.appendChild(todayBadge);
+        } else if (i === nextIndex) {
+          var nextBadge = document.createElement('span');
+          nextBadge.className = 'event-badge is-next';
+          nextBadge.textContent = 'Next';
+          meta.appendChild(nextBadge);
+        }
+
+        var title = document.createElement('h4');
+        title.className = 'event-title';
+        title.textContent = ev.title;
+
+        row.appendChild(meta);
+        row.appendChild(title);
+
+        if (ev.desc) {
+          var desc = document.createElement('p');
+          desc.className = 'event-desc';
+          desc.textContent = ev.desc;
+          row.appendChild(desc);
+        }
+
+        fragment.appendChild(row);
+      });
+      track.appendChild(fragment);
+
+      // Header + footer summaries.
+      if (currentIndex !== -1) {
+        var now = events[currentIndex];
+        var nowEnd = now.end.getTime() === now.start.getTime() ? 'today' : 'through ' + formatDate(now.end);
+        nextLabel.textContent = 'Happening now: ' + now.title + ' — ' + nowEnd + '.';
+      } else if (nextIndex !== -1) {
+        var next = events[nextIndex];
+        nextLabel.textContent = 'Next up: ' + next.title + ' — ' + DAYS[next.start.getDay()] + ', ' + formatDate(next.start) + '.';
+      } else if (lastHappened !== -1) {
+        nextLabel.textContent = 'No upcoming events yet — check back soon.';
+      }
+
+      var first = events[0];
+      var last = events[events.length - 1];
+      var specialCount = events.filter(function (ev) { return ev.kind === 'event'; }).length;
+      foot.textContent = specialCount + ' events · ' + formatDate(first.start) + ' – ' + formatDate(last.end);
+
+      // Scroll from the top of the year down to the most recent event.
+      var targetIndex = lastHappened !== -1 ? lastHappened : 0;
+      var rows = track.children;
+      var animated = false;
+      var cancelAnimation = null;
+
+      function scrollTargetFor(index) {
+        var row = rows[index];
+        if (!row) return 0;
+        var max = Math.max(0, track.scrollHeight - viewport.clientHeight);
+        var centered = row.offsetTop - (viewport.clientHeight - row.offsetHeight) / 2;
+        return Math.min(max, Math.max(0, centered));
+      }
+
+      function easeInOutCubic(t) {
+        return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      }
+
+      function playTimeline() {
+        if (animated) return;
+        animated = true;
+
+        var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var destination = scrollTargetFor(targetIndex);
+
+        if (reduceMotion) {
+          viewport.scrollTop = destination;
+          return;
+        }
+
+        viewport.scrollTop = 0;
+
+        var startTime = null;
+        var duration = 1200;
+        var delay = 300;
+        var frame = null;
+
+        function step(now) {
+          if (startTime === null) startTime = now;
+          var elapsed = now - startTime - delay;
+          if (elapsed < 0) {
+            frame = requestAnimationFrame(step);
+            return;
+          }
+          var progress = Math.min(1, elapsed / duration);
+          viewport.scrollTop = destination * easeInOutCubic(progress);
+          if (progress < 1) {
+            frame = requestAnimationFrame(step);
+          } else {
+            cancelAnimation = null;
+          }
+        }
+
+        cancelAnimation = function () {
+          if (frame !== null) cancelAnimationFrame(frame);
+          frame = null;
+          cancelAnimation = null;
+        };
+
+        frame = requestAnimationFrame(step);
+      }
+
+      // Let the user take over at any point.
+      ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(function (type) {
+        viewport.addEventListener(type, function () {
+          if (cancelAnimation) cancelAnimation();
+        }, { passive: true });
+      });
+
+      if ('IntersectionObserver' in window) {
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              playTimeline();
+              observer.disconnect();
+            }
+          });
+        }, { threshold: 0.4 });
+        observer.observe(viewport);
+      } else {
+        playTimeline();
+      }
+    })();
+  </script>
 
               <script>
     if (history.scrollRestoration) {

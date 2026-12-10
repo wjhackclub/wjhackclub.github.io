@@ -1000,7 +1000,6 @@
       // Classify each event against today's date.
       var lastHappened = -1;
       var nextIndex = -1;
-      var currentIndex = -1;
       events.forEach(function (ev, i) {
         if (ev.end < today) {
           ev.state = 'past';
@@ -1011,7 +1010,6 @@
         } else {
           ev.state = 'current';
           lastHappened = i;
-          if (currentIndex === -1) currentIndex = i;
         }
       });
 
@@ -1062,11 +1060,7 @@
       track.appendChild(fragment);
 
       // Header summary.
-      if (currentIndex !== -1) {
-        var now = events[currentIndex];
-        var nowEnd = now.end.getTime() === now.start.getTime() ? 'today' : 'through ' + formatDate(now.end);
-        nextLabel.textContent = 'Happening now: ' + now.title + ' — ' + nowEnd + '.';
-      } else if (nextIndex !== -1) {
+      if (nextIndex !== -1) {
         var next = events[nextIndex];
         nextLabel.textContent = 'Next up: ' + next.title + ' — ' + DAYS[next.start.getDay()] + ', ' + formatDate(next.start) + '.';
       } else if (lastHappened !== -1) {

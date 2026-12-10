@@ -768,7 +768,7 @@
   <div class="grid2">
     <div class="card box1 events-card" id="events">
       <h3 class="card-title">Upcoming Events</h3>
-      <p class="events-sub">Meetings every Wednesday at lunch in room 211. <strong id="events-next-label">Loading schedule…</strong></p>
+      <p class="events-sub">Meetings every Wednesday at lunch in room 211.</p>
       <div class="events-viewport" id="events-viewport" tabindex="0" aria-label="Club event timeline">
         <div class="events-track" id="events-track"></div>
       </div>
@@ -895,11 +895,9 @@
     (function () {
       var track = document.getElementById('events-track');
       var viewport = document.getElementById('events-viewport');
-      var nextLabel = document.getElementById('events-next-label');
       if (!track || !viewport) return;
 
       var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-      var DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 
       function parseDate(value) {
         var parts = String(value).split('-');
@@ -992,10 +990,7 @@
 
       var events = buildEvents();
 
-      if (!events.length) {
-        nextLabel.textContent = 'No events scheduled yet.';
-        return;
-      }
+      if (!events.length) return;
 
       // Classify each event against today's date.
       var lastHappened = -1;
@@ -1058,14 +1053,6 @@
         fragment.appendChild(row);
       });
       track.appendChild(fragment);
-
-      // Header summary.
-      if (nextIndex !== -1) {
-        var next = events[nextIndex];
-        nextLabel.textContent = 'Next up: ' + next.title + ' — ' + DAYS[next.start.getDay()] + ', ' + formatDate(next.start) + '.';
-      } else if (lastHappened !== -1) {
-        nextLabel.textContent = 'No upcoming events yet — check back soon.';
-      }
 
       // Scroll from the top of the year down to the most recent event.
       var targetIndex = lastHappened !== -1 ? lastHappened : 0;

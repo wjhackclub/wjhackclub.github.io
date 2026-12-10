@@ -463,14 +463,6 @@
       font-size: 10px;
       color: #9a8cb5;
     }
-    .events-foot {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
-      letter-spacing: 0.4px;
-      text-transform: uppercase;
-      color: #8a7ba8;
-      margin: 12px 0 0 0;
-    }
 
     .social-bar {
       display: flex;
@@ -780,7 +772,6 @@
       <div class="events-viewport" id="events-viewport" tabindex="0" aria-label="Club event timeline">
         <div class="events-track" id="events-track"></div>
       </div>
-      <p class="events-foot" id="events-foot"></p>
     </div>
   </div>
 
@@ -905,7 +896,6 @@
       var track = document.getElementById('events-track');
       var viewport = document.getElementById('events-viewport');
       var nextLabel = document.getElementById('events-next-label');
-      var foot = document.getElementById('events-foot');
       if (!track || !viewport) return;
 
       var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -947,7 +937,7 @@
           };
         });
 
-        // Expand the weekly meeting schedule up to today, skipping weeks with no meeting.
+        // Expand the weekly meeting schedule up to today, plus the next upcoming meeting.
         if (MEETINGS && MEETINGS.start) {
           var cursor = parseDate(MEETINGS.start);
           var lastDay = today;
@@ -963,20 +953,35 @@
             return monday.getTime();
           });
 
-          while (cursor <= lastDay) {
-            var isSkipped = skippedWeeks.indexOf(cursor.getTime()) !== -1;
-            var coveredByEvent = list.some(function (ev) {
-              return ev.kind === 'event' && cursor >= ev.start && cursor <= ev.end;
+          function isMeetingDay(date) {
+            if (skippedWeeks.indexOf(date.getTime()) !== -1) return false;
+            return !list.some(function (ev) {
+              return ev.kind === 'event' && date >= ev.start && date <= ev.end;
             });
+          }
 
-            if (!isSkipped && !coveredByEvent) {
-              list.push({
-                start: new Date(cursor.getTime()),
-                end: new Date(cursor.getTime()),
-                title: 'Club Meeting',
-                desc: '',
-                kind: 'meeting'
-              });
+          function addMeeting(date) {
+            list.push({
+              start: new Date(date.getTime()),
+              end: new Date(date.getTime()),
+              title: 'Club Meeting',
+              desc: '',
+              kind: 'meeting'
+            });
+          }
+
+          while (cursor <= lastDay) {
+            if (isMeetingDay(cursor)) addMeeting(cursor);
+            cursor.setDate(cursor.getDate() + 7);
+          }
+
+          // Always surface the next meeting after today.
+          var guard = 0;
+          while (guard < 52) {
+            guard += 1;
+            if (isMeetingDay(cursor)) {
+              addMeeting(cursor);
+              break;
             }
             cursor.setDate(cursor.getDate() + 7);
           }
@@ -1056,7 +1061,7 @@
       });
       track.appendChild(fragment);
 
-      // Header + footer summaries.
+      // Header summary.
       if (currentIndex !== -1) {
         var now = events[currentIndex];
         var nowEnd = now.end.getTime() === now.start.getTime() ? 'today' : 'through ' + formatDate(now.end);
@@ -1067,11 +1072,6 @@
       } else if (lastHappened !== -1) {
         nextLabel.textContent = 'No upcoming events yet — check back soon.';
       }
-
-      var first = events[0];
-      var last = events[events.length - 1];
-      var specialCount = events.filter(function (ev) { return ev.kind === 'event'; }).length;
-      foot.textContent = specialCount + ' events · ' + formatDate(first.start) + ' – ' + formatDate(last.end);
 
       // Scroll from the top of the year down to the most recent event.
       var targetIndex = lastHappened !== -1 ? lastHappened : 0;

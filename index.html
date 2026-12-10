@@ -307,6 +307,10 @@
       display: flex;
       flex-direction: column;
       min-width: 0;
+      max-width: 720px;
+      margin: 0 auto;
+      width: 100%;
+      box-sizing: border-box;
     }
     .events-sub {
       font-family: "Rubik", sans-serif;
@@ -770,10 +774,6 @@
   </div>
 
   <div class="grid2">
-    <div class="card box1"> 
-      <h3 class="card-title">Club Logistics</h3>
-      <p class="card-desc">Meetings happen every Wednesday lunch in room 211</p>
-    </div>
     <div class="card box1 events-card" id="events">
       <h3 class="card-title">Upcoming Events</h3>
       <p class="events-sub">Meetings every Wednesday at lunch in room 211. <strong id="events-next-label">Loading schedule…</strong></p>
